@@ -1,0 +1,63 @@
+# Brainframe
+
+> hacking the brainframe_
+
+The code behind **[Brainframe](https://www.youtube.com/@brainframe_yt)**, a YouTube channel where brains meet AI.
+
+I'm AJ, an AI undergrad at Penn who works part time in a neurotech lab. I'm learning brain-computer interfaces and neural decoding in public, starting from the basics, and turning each topic into an explainer you can follow along with. Every episode ships two things: a video that teaches the idea, and a notebook in this repo where I build it myself.
+
+**Written by hand, no AI.** Every line of project code here is mine. Docs, textbooks, papers and Stack Overflow are fair game; AI code generation and autocomplete are off.
+
+## The rules for every episode
+
+1. One AI / ML method implemented by hand
+2. One neuroengineering idea applied to real (or realistic) neural data
+3. One number measured on screen: accuracy, R², error rate, latency or compression ratio
+
+## Episodes
+
+### Season 1: Foundations
+
+| # | Episode | What I build | Data | Result on screen |
+|---|---|---|---|---|
+| 01 | [How neurons compute](ep01-neurons-compute/) | Simulate a leaky integrate-and-fire neuron (Euler vs RK4), then fit its parameters to real recordings with gradient descent | Allen Cell Types Database (patch clamp) | Predicted vs real spike times, share of spikes matched |
+| 02 | [Artificial vs biological neurons](ep02-artificial-vs-biological/) | A tiny autograd engine, then a spiking neural network trained with surrogate gradients, compared with an MLP | Spiking Heidelberg Digits | SNN vs MLP accuracy, spikes per inference |
+| 03 | [How we record the brain: from raw voltage to spikes](ep03-recording-the-brain/) | Spike-sorting pipeline (band-pass filter, threshold detection, PCA, k-means / GMM), then EEG band power | SpikeForest ground truth + a public EEG set | Sorting accuracy per neuron, spectra side by side |
+| 04 | [What is a BCI? Building one from scratch](ep04-what-is-a-bci/) | Motor-imagery EEG BCI: common spatial patterns + linear classifier, cross-validated, run as a simulated real-time loop | BCI Competition IV 2a | Accuracy vs 25% chance, bits per minute, loop latency |
+
+### Season 2: Decoding
+
+| # | Episode | What I build | Data | Result on screen |
+|---|---|---|---|---|
+| 05 | [My first linear decoder on real monkey data](ep05-linear-decoder/) | Bin and smooth spikes, ridge regression from firing rates to hand velocity, sweep the neural lag | MC_Maze (Neural Latents Benchmark) | Velocity R², decoded vs real reaches |
+| 06 | [The Kalman filter](ep06-kalman-filter/) | Derive and code a Kalman filter decoder, compare with ridge | MC_Maze | R² and jitter vs ridge, ms per update |
+| 07 | [Neural nets for decoding](ep07-neural-net-decoders/) | MLP and GRU decoders in PyTorch with a hand-written training loop; ablate how much history the model sees | MC_Maze (NLB metrics) | Ridge vs Kalman vs MLP vs GRU in one table |
+| 08 | [Why Neuralink doesn't read thoughts](ep08-why-neuralink-doesnt-read-thoughts/) | Closed-loop cursor simulator: decoder in the loop, neural drift over days, recalibration and an adaptive decoder | Simulation built on MC_Maze | Time to target and bits/s with and without recalibration |
+
+### Season 3: Frontier
+
+| # | Episode | What I build | Data | Result on screen |
+|---|---|---|---|---|
+| 09 | [Speech BCIs](ep09-speech-bcis/) | GRU + CTC decoder from neural features to phonemes, then an n-gram language model | Brain-to-Text '25 | Phoneme and word error rate vs the organizers' baseline |
+| 10 | [Transformers and foundation models for the brain](ep10-brain-foundation-models/) | Small transformer over spike tokens, masked pretraining across sessions, fine-tuned on a new one | MC_Maze + DANDI sessions | New-session accuracy vs number of calibration trials |
+| 11 | [Neuralink vs Synchron vs Paradromics teardown](ep11-implant-teardown/) | Data-rate and power model of each implant, plus on-implant spike detection and lossless compression in fixed point | Neuralink compression-challenge recordings | Compression ratio, data rate, decoding accuracy after compression |
+
+## Repo layout
+
+```
+brainframe/
+├── ep01-neurons-compute/        # one folder per episode, in learning order
+│   └── README.md                # problem, data, method, results, limitations
+├── ...
+└── ep11-implant-teardown/
+```
+
+Datasets are not committed. Each episode README says where to download its data; put it in a local `data/` folder (gitignored).
+
+## Follow along
+
+- YouTube: [@brainframe_yt](https://www.youtube.com/@brainframe_yt)
+
+## License
+
+[MIT](LICENSE)

@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+env/
+.env
+.python-version
+.conda/
+
+# Jupyter
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# Data and large outputs (download per episode README)
+data/
+*/data/
+*.nwb
+*.h5
+*.hdf5
+*.mat
+*.npz
+*.npy
+*.pkl
+*.pt
+*.pth
+*.ckpt
+*.edf
+*.gdf
+*.bdf
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
