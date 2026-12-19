@@ -6,8 +6,6 @@ The code behind **[Brainframe](https://www.youtube.com/@brainframe_yt)**, a YouT
 
 I'm AJ, an AI undergrad at Penn who works part time in a neurotech lab. I'm learning brain-computer interfaces and neural decoding in public, starting from the basics, and turning each topic into an explainer you can follow along with. Every episode ships two things: a video that teaches the idea, and a notebook in this repo where I build it myself.
 
-**Written by hand, no AI.** Every line of project code here is mine. Docs, textbooks, papers and Stack Overflow are fair game; AI code generation and autocomplete are off.
-
 ## The rules for every episode
 
 1. One AI / ML method implemented by hand
