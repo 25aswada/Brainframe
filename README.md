@@ -18,18 +18,18 @@ I'm AJ, an AI undergrad at Penn who works part time in a neurotech lab. I'm lear
 
 | # | Episode | What I build | Data | Result on screen |
 |---|---|---|---|---|
-| 01 | [How neurons compute](ep01-neurons-compute/) | Simulate a leaky integrate-and-fire neuron (Euler vs RK4), then fit its parameters to real recordings with gradient descent | Allen Cell Types Database (patch clamp) | Predicted vs real spike times, share of spikes matched |
+| 01 | [Build a neural decoder from scratch](ep01-neural-decoder/) | Decode reach direction from 100 simulated neurons, then predict hand velocity from real spikes with ridge regression (NumPy) and an MLP with a hand-written training loop (PyTorch) | MC_Maze (Neural Latents Benchmark) | Velocity R² for ridge vs MLP, decoded vs real reaches |
 | 02 | [Artificial vs biological neurons](ep02-artificial-vs-biological/) | A tiny autograd engine, then a spiking neural network trained with surrogate gradients, compared with an MLP | Spiking Heidelberg Digits | SNN vs MLP accuracy, spikes per inference |
 | 03 | [How we record the brain: from raw voltage to spikes](ep03-recording-the-brain/) | Spike-sorting pipeline (band-pass filter, threshold detection, PCA, k-means / GMM), then EEG band power | SpikeForest ground truth + a public EEG set | Sorting accuracy per neuron, spectra side by side |
 | 04 | [What is a BCI? Building one from scratch](ep04-what-is-a-bci/) | Motor-imagery EEG BCI: common spatial patterns + linear classifier, cross-validated, run as a simulated real-time loop | BCI Competition IV 2a | Accuracy vs 25% chance, bits per minute, loop latency |
+| 05 | [Season 1 finale: a whole fruit fly brain in a video game](ep05-fruit-fly-brain/) | Run the whole fruit fly connectome (about 139,000 neurons) as a leaky integrate-and-fire network, check it against a published result, then connect it to a simple game | FlyWire v783 (Shiu et al. 2024 as reference) | Sugar input drives the feeding motor neuron; game score for real vs shuffled wiring vs no brain |
 
 ### Season 2: Decoding
 
 | # | Episode | What I build | Data | Result on screen |
 |---|---|---|---|---|
-| 05 | [My first linear decoder on real monkey data](ep05-linear-decoder/) | Bin and smooth spikes, ridge regression from firing rates to hand velocity, sweep the neural lag | MC_Maze (Neural Latents Benchmark) | Velocity R², decoded vs real reaches |
 | 06 | [The Kalman filter](ep06-kalman-filter/) | Derive and code a Kalman filter decoder, compare with ridge | MC_Maze | R² and jitter vs ridge, ms per update |
-| 07 | [Neural nets for decoding](ep07-neural-net-decoders/) | MLP and GRU decoders in PyTorch with a hand-written training loop; ablate how much history the model sees | MC_Maze (NLB metrics) | Ridge vs Kalman vs MLP vs GRU in one table |
+| 07 | [Neural nets for decoding](ep07-neural-net-decoders/) | GRU decoder in PyTorch, compared with ridge, Kalman and the episode 1 MLP; ablate how much history the model sees | MC_Maze (NLB metrics) | Ridge vs Kalman vs MLP vs GRU in one table |
 | 08 | [Why Neuralink doesn't read thoughts](ep08-why-neuralink-doesnt-read-thoughts/) | Closed-loop cursor simulator: decoder in the loop, neural drift over days, recalibration and an adaptive decoder | Simulation built on MC_Maze | Time to target and bits/s with and without recalibration |
 
 ### Season 3: Frontier
@@ -44,7 +44,7 @@ I'm AJ, an AI undergrad at Penn who works part time in a neurotech lab. I'm lear
 
 ```
 brainframe/
-├── ep01-neurons-compute/        # one folder per episode, in learning order
+├── ep01-neural-decoder/         # one folder per episode, in learning order
 │   └── README.md                # problem, data, method, results, limitations
 ├── ...
 └── ep11-implant-teardown/
