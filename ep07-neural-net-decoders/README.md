@@ -2,7 +2,7 @@
 
 Season 2: Decoding · Status: not started · Written by hand, no AI.
 
-**Build:** MLP and GRU decoders in PyTorch with a hand-written training loop; ablate how much history the model sees
+**Build:** GRU decoder in PyTorch, compared with ridge, Kalman and the episode 1 MLP; ablate how much history the model sees
 
 **Data:** MC_Maze (NLB metrics)
 
